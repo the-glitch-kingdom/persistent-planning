@@ -51,9 +51,12 @@ permanently.
 
 The result: the update check read the *plugin's* version while `/start-planning`
 executed the *skill dir's* frozen copy. Same version number, different artifact,
-nothing reconciling them. `commands/start-planning.md` lists
+nothing reconciling them. Until the fix for [#31](https://github.com/the-glitch-kingdom/persistent-planning/issues/31), `commands/start-planning.md` listed
 `~/.claude/skills/persistent-planning/scripts/init-planning.sh` among its fallback
-paths, and in a v1-era skill dir that file exists — so the stale copy wins.
+paths, and in a v1-era skill dir that file exists — so the stale copy won. Now
+the commands look only in `${CLAUDE_PLUGIN_ROOT}/scripts`, the npm package and
+this plugin's own checkout, so a stale skill dir no longer runs through a
+command; the hook still reports it.
 
 ## Detect
 

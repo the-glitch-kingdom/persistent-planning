@@ -3,7 +3,7 @@ title: Command script paths resolve in plugin installs
 tier: plan
 domains:
   - planning
-status: active
+status: done
 last_updated: "2027-01-01"
 plan_kind: task
 parent: fix-issue-31-plugin-command-paths-closer-notes-and-gitignore
@@ -30,17 +30,17 @@ under `atoms/` that subagents read via the planning MCP.
 Inline checkbox vs. standalone atom file — see anti-pattern doc:
 .documentation/standards/atom-granularity.md.]
 
-- [ ] Replace the `SCRIPT_DIR="$(dirname "$(readlink -f "$0")")/../scripts"` line in all five `commands/*.md` with one resolution block: `${CLAUDE_PLUGIN_ROOT}/scripts` (plugin install; Claude Code substitutes it as text in command files, verified with a `--plugin-dir` probe), then `node_modules/@theglitchking/persistent-planning/scripts` (npm), then `scripts/` only when it holds `init-phase.sh` (developing this plugin)
-- [ ] Guard the unsubstituted case: if the value still reads as the literal placeholder or the dir lacks the script, fall through instead of failing
-- [ ] Drop the dead `~/.claude/skills/persistent-planning/scripts` fallback from every command (the skill dir ships only SKILL.md; that path exists in no install)
-- [ ] Keep each command's prose ("If the script isn't found…") consistent with the new order
-- [ ] Check `.documentation/troubleshooting/stale-skill-dir-drift.md` and any other doc that tells users to run scripts from `~/.claude/skills/persistent-planning/scripts`
+- [x] Replace the `SCRIPT_DIR="$(dirname "$(readlink -f "$0")")/../scripts"` line in all five `commands/*.md` with one resolution block: `${CLAUDE_PLUGIN_ROOT}/scripts` (plugin install; Claude Code substitutes it as text in command files, verified with a `--plugin-dir` probe), then `node_modules/@theglitchking/persistent-planning/scripts` (npm), then `scripts/` only when it holds `init-phase.sh` (developing this plugin)
+- [x] Guard the unsubstituted case: if the value still reads as the literal placeholder or the dir lacks the script, fall through instead of failing
+- [x] Drop the dead `~/.claude/skills/persistent-planning/scripts` fallback from every command (the skill dir ships only SKILL.md; that path exists in no install)
+- [x] Keep each command's prose ("If the script isn't found…") consistent with the new order
+- [x] Check `.documentation/troubleshooting/stale-skill-dir-drift.md` and any other doc that tells users to run scripts from `~/.claude/skills/persistent-planning/scripts`
 
 ## Decisions Made
 [Task-level decisions. Format: `**Decision**: rationale`.]
 
 ## Status
-**Currently active** — atoms defined; work through them in order.
+**Currently done** — every atom complete.
 
 Status enum: `draft | active | paused | done | archived`
 
