@@ -39,9 +39,15 @@ Mode is auto-detected via 90-day git author count (≥2 distinct authors → lg,
 
 When the user runs `/start-planning "<name>" [--mode sm|lg]`:
 
+Run steps 1 and 2 in the same Bash call: `SCRIPT_DIR` does not carry over between calls.
+
 1. **Resolve mode**:
 ```bash
-SCRIPT_DIR="$(dirname "$(readlink -f "$0")")/../scripts"
+# Plugin install first (Claude Code fills in CLAUDE_PLUGIN_ROOT), then npm, then this plugin's own checkout.
+SCRIPT_DIR=""
+for d in "${CLAUDE_PLUGIN_ROOT}/scripts" node_modules/@theglitchking/persistent-planning/scripts scripts; do
+  if [ -f "$d/lib/planning.sh" ]; then SCRIPT_DIR="$d"; break; fi
+done
 # Honor explicit --mode flag if given; otherwise detect.
 if [ -n "$EXPLICIT_MODE" ]; then
     MODE="$EXPLICIT_MODE"
@@ -68,13 +74,9 @@ If `--mode lg` was passed but workspace.json already exists with `mode: sm` (or 
    - sm mode: remind the user to edit `task_plan.md`, update `Status`, save to `notes.md`
    - lg mode: remind the user to add tasks via `/start-task "<task name>" --parent <phase-slug>`
 
-If a script isn't found at the resolved path, try these fallbacks in order:
-```bash
-bash scripts/init-phase.sh "<name>"          # for lg
-bash scripts/init-planning.sh "<name>"        # for sm
-bash ~/.claude/skills/persistent-planning/scripts/init-phase.sh "<name>"
-bash ~/.claude/skills/persistent-planning/scripts/init-planning.sh "<name>"
-```
+If `SCRIPT_DIR` comes out empty, the scripts are not installed where a plugin or npm
+install puts them. Tell the user, and suggest reinstalling the plugin (`/plugin`) or
+`npm install @theglitchking/persistent-planning`. Don't look for them anywhere else.
 
 ---
 

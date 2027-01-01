@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed — plugin installs, blank notes, `.gitignore` edits (#31)
+
+- **Commands find their scripts in a plugin install.** Each command set
+  `SCRIPT_DIR` from `$0`, which is Claude's shell, so it pointed under `/usr`, and
+  both fallbacks were dead. Commands now try `${CLAUDE_PLUGIN_ROOT}/scripts`, then
+  `node_modules/@theglitchking/persistent-planning/scripts`, then this plugin's own
+  checkout, and take the first that holds `lib/planning.sh`, so a repo's own
+  `scripts/` never matches. The `~/.claude/skills/persistent-planning` link some
+  users made as a workaround is no longer needed.
+- **Closing tasks get no `notes.md`.** The three mandatory closers each got a
+  40-line notes file that held only placeholders. A new phase is now 5 files, not 8.
+  Phase and task `notes.md` stay: their template is the structure Claude fills in.
+- **No stray placeholder line in tasks.** Every closer, and every task after its
+  first atom, kept `or run /start-atom … for complex ones)_`. The template's
+  continuation line is now indented, so the whole placeholder is removed.
+- **Creating a plan no longer edits `.gitignore`.** `archive-plan.sh` adds
+  `.planning/.archive/` on the first archive, as it already could. The warning about
+  a blanket `.planning/` rule stays.
+
+Not changed, by decision: a one-file short form for lg mode, and a setting to keep
+finished plans in git (archiving stays the model). Creating a plan still writes the
+two rule files in `.claude/rules/` once; that is the one change outside `.planning/`.
+
 ## [3.6.2] - 2026-11-09
 
 ### Changed

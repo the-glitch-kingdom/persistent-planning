@@ -27,16 +27,17 @@ When the user runs `/archive-plan`:
 1. Run the script:
 
 ```bash
-SCRIPT_DIR="$(dirname "$(readlink -f "$0")")/../scripts"
+# Plugin install first (Claude Code fills in CLAUDE_PLUGIN_ROOT), then npm, then this plugin's own checkout.
+SCRIPT_DIR=""
+for d in "${CLAUDE_PLUGIN_ROOT}/scripts" node_modules/@theglitchking/persistent-planning/scripts scripts; do
+  if [ -f "$d/lib/planning.sh" ]; then SCRIPT_DIR="$d"; break; fi
+done
 bash "${SCRIPT_DIR}/archive-plan.sh" "<plan-slug>"
 ```
 
-If the script isn't found at that path, try in order:
-
-```bash
-bash scripts/archive-plan.sh "<plan-slug>"
-bash ~/.claude/skills/persistent-planning/scripts/archive-plan.sh "<plan-slug>"
-```
+If `SCRIPT_DIR` comes out empty, the scripts are not installed where a plugin or npm
+install puts them. Tell the user, and suggest reinstalling the plugin (`/plugin`) or
+`npm install @theglitchking/persistent-planning`. Don't look for them anywhere else.
 
 2. If the script refuses because the plan is incomplete, **do not reach for
    `--force` on your own.** Run `/plan-status`, tell the user what is still

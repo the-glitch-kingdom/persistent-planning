@@ -92,7 +92,7 @@ code, and code, helpers, imports or dependencies left unused by abandoned
 approaches. None of it fails a test and none of it is a doc, so neither of the
 other closers catches it. Scope is only what this work created or changed — diff
 against where it started — and never a refactor of code it did not touch. When
-unsure whether something is used, record it in `notes.md` instead of deleting it.
+unsure whether something is used, record it in the phase `notes.md` instead of deleting it.
 
 Cleanup runs **first** of the three on purpose. It deletes things, so validation
 has to come after it: the tests then prove every deletion safe against the code
@@ -183,8 +183,8 @@ npm test
 ## How they are enforced (3.3.0+)
 
 In lg mode the closers are no longer only checkbox lines. `init-phase.sh` scaffolds
-each as a real task directory — `task.md` with `mandatory: true`, `notes.md`, `atoms/`,
-and seeded atoms — so they are addressable artifacts like every other task.
+each as a real task directory — `task.md` with `mandatory: true`, `atoms/`, and seeded
+atoms (no `notes.md` since #31; a closer's notes go in the phase `notes.md`) — so they are addressable artifacts like every other task.
 
 Two mechanisms keep the rule true rather than advisory:
 

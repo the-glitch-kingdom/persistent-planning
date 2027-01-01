@@ -52,8 +52,9 @@ is non-zero if anything failed, so it drops into CI unchanged.
 | Group | Asserts |
 |---|---|
 | sm mode | `task_plan.md` + `notes.md` land at the slugified path; the plan seeds 7 phases; cleanup is third-to-last, validation second-to-last, documentation last; the ordering rule text is present; the task name is substituted; re-running does not clobber an edited plan |
-| lg mode | `detect-mode.sh` honors the `workspace.json` override; `phase.md` + `notes.md` are created; the three closing tasks are last and in order; HEWTD `tier: plan` frontmatter is present; no `PLACEHOLDER` tokens survive rendering; `task.md` is created with the right `parent:`; atom `sequence:` auto-increments 1 → 2 |
+| lg mode | `detect-mode.sh` honors the `workspace.json` override; `phase.md` + `notes.md` are created, and the closers get no `notes.md`; the three closing tasks are last and in order; HEWTD `tier: plan` frontmatter is present; no `PLACEHOLDER` tokens survive rendering; `task.md` is created with the right `parent:`; atom `sequence:` auto-increments 1 → 2 |
 | mode guards | `init-phase.sh` exits non-zero in sm mode |
+| plugin installs (#31) | every script-running command has no `$0` or `~/.claude/skills` path; its `SCRIPT_DIR` block, run in bash, picks `${CLAUDE_PLUGIN_ROOT}/scripts`, skips a repo's own `scripts/`, falls through to the npm package, and names only scripts that exist; no placeholder text survives the first list insert; init leaves a committed `.gitignore` unmodified |
 
 Every test runs the real script against a throwaway `CLAUDE_PROJECT_DIR` created
 with `mktemp -d`, then removes it. Nothing touches the repository's own

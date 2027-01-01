@@ -3,7 +3,7 @@ title: Troubleshooting Registry
 tier: reference
 domains: [troubleshooting]
 status: active
-last_updated: '2026-10-23'
+last_updated: '2027-01-01'
 version: '1.0.0'
 purpose: Quick reference for troubleshooting documentation
 ---
@@ -16,18 +16,20 @@ purpose: Quick reference for troubleshooting documentation
 
 | Metric | Value |
 |--------|-------|
-| Documents | 3 |
+| Documents | 4 |
 | Category | advanced |
 | Load Priority | 6/10 |
 
 ## Active Documents
 
+- [A slash command can't find its script in a plugin install](command-script-not-found-plugin-install.md)
 - [A plan's docs step has no hit-em-with-the-docs steps](docs-closer-missing-hewtd-steps.md)
 - [A plan won't read COMPLETE](plan-never-reads-complete.md)
 - [Stale skill directory — commands run frozen code](stale-skill-dir-drift.md)
 
 ## Recently Updated
 
+- [A slash command can't find its script in a plugin install](command-script-not-found-plugin-install.md) - 2027-01-01
 - [A plan's docs step has no hit-em-with-the-docs steps](docs-closer-missing-hewtd-steps.md) - 2026-10-23
 - [A plan won't read COMPLETE](plan-never-reads-complete.md) - 2026-09-04
 - [Stale skill directory — commands run frozen code](stale-skill-dir-drift.md) - 2026-09-04
@@ -36,7 +38,7 @@ purpose: Quick reference for troubleshooting documentation
 
 | Status | Count |
 |--------|-------|
-| active | 3 |
+| active | 4 |
 | draft | 0 |
 | deprecated | 0 |
 | archived | 0 |
@@ -52,4 +54,4 @@ purpose: Quick reference for troubleshooting documentation
 
 ---
 
-*Last updated: 2026-10-23*
+*Last updated: 2027-01-01*

@@ -31,15 +31,17 @@ When the user runs `/start-task "<name>" --parent <phase-slug>`:
 
 1. Run the init script:
 ```bash
-SCRIPT_DIR="$(dirname "$(readlink -f "$0")")/../scripts"
+# Plugin install first (Claude Code fills in CLAUDE_PLUGIN_ROOT), then npm, then this plugin's own checkout.
+SCRIPT_DIR=""
+for d in "${CLAUDE_PLUGIN_ROOT}/scripts" node_modules/@theglitchking/persistent-planning/scripts scripts; do
+  if [ -f "$d/lib/planning.sh" ]; then SCRIPT_DIR="$d"; break; fi
+done
 bash "${SCRIPT_DIR}/init-task.sh" "<name>" --parent "<phase-slug>"
 ```
 
-If the script isn't found at that path, try:
-```bash
-bash scripts/init-task.sh "<name>" --parent "<phase-slug>"
-bash ~/.claude/skills/persistent-planning/scripts/init-task.sh "<name>" --parent "<phase-slug>"
-```
+If `SCRIPT_DIR` comes out empty, the scripts are not installed where a plugin or npm
+install puts them. Tell the user, and suggest reinstalling the plugin (`/plugin`) or
+`npm install @theglitchking/persistent-planning`. Don't look for them anywhere else.
 
 2. After completion, remind the user:
    - Edit `.planning/<phase>/<task-slug>/task.md` to define the task goal

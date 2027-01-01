@@ -8,6 +8,7 @@
 # Creates:
 #   .planning/<phase-slug>/phase.md         (HEWTD-frontmattered phase template)
 #   .planning/<phase-slug>/notes.md         (cross-cutting notes for the phase)
+#   .planning/<phase-slug>/<closer>/task.md (the three mandatory closing tasks; no notes.md)
 #   .planning/.meta/workspace.json          (mode = lg, on first phase init)
 #
 # Refuses to run unless mode is lg. Run init-planning.sh for sm-mode tasks.
@@ -180,13 +181,7 @@ scaffold_closer() { # <slug> <title> <atom>...
     "PHASE_SLUG_PLACEHOLDER=${PHASE_SLUG}" \
     "TASK_DATE_PLACEHOLDER=${TODAY}"
 
-  planning_render_and_log \
-    "${TEMPLATE_DIR}/notes.md" \
-    "${dir}/notes.md" \
-    "closer notes at ${dir}/notes.md" \
-    "NOTES_TITLE_PLACEHOLDER=${title} — Notes" \
-    "NOTES_SCOPE_PLACEHOLDER=${PHASE_SLUG}/${slug}" \
-    "NOTES_DATE_PLACEHOLDER=${TODAY}"
+  # No notes.md: every step is in task.md, and a closer's notes go in the phase notes.md (#31).
 
   # mandatory: true is what plan-status.sh gates on. parallelizable stays false —
   # a closer gates on everything before it.
@@ -206,7 +201,7 @@ scaffold_closer \
   "Remove scratch/test scripts, debug files, temp output and backups this phase created" \
   "Remove probe logging, one-off test functions and commented-out code" \
   "Remove code, helpers, imports and dependencies left unused by abandoned approaches" \
-  "Never refactor code this phase did not touch; when unsure, record it in notes.md instead of deleting"
+  "Never refactor code this phase did not touch; when unsure, record it in the phase notes.md instead of deleting"
 
 scaffold_closer \
   "validate-success-through-comprehensive-testing" \
@@ -223,8 +218,8 @@ scaffold_closer \
   "$DOCS_TITLE" \
   "${DOCS_ATOMS[@]}"
 
-# Only completed plans are local history — see planning_ensure_archive_gitignored.
-planning_ensure_archive_gitignored "${ROOT}"
+# .gitignore is left alone: archive-plan.sh adds .planning/.archive/ on first archive (#31).
+planning_warn_planning_ignored "${ROOT}" || true
 planning_seed_rules "${ROOT}"
 
 echo ""
