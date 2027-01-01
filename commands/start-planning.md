@@ -39,6 +39,8 @@ Mode is auto-detected via 90-day git author count (≥2 distinct authors → lg,
 
 When the user runs `/start-planning "<name>" [--mode sm|lg]`:
 
+Run steps 1 and 2 in the same Bash call: `SCRIPT_DIR` does not carry over between calls.
+
 1. **Resolve mode**:
 ```bash
 # Plugin install first (Claude Code fills in CLAUDE_PLUGIN_ROOT), then npm, then this plugin's own checkout.
