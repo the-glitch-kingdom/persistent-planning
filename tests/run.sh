@@ -840,32 +840,36 @@ gi_workspace() { # -> temp repo with an empty .gitignore
   echo "$d"
 }
 
-# --- lg: a fresh repo gets the narrow entry only ------------------------------
+# --- creating a plan never edits .gitignore (issue #31) -----------------------
+# The entry is written by archive-plan.sh on first archive, not as an unrelated
+# change in the middle of other work.
 WS=$(gi_workspace)
+git -C "$WS" add .gitignore && git -C "$WS" -c user.name=t -c user.email=t@t commit -qm init
 mkdir -p "$WS/.planning/.meta"
 echo '{"schema_version":"1.0","mode":"lg"}' > "$WS/.planning/.meta/workspace.json"
 CLAUDE_PROJECT_DIR="$WS" bash "$REPO_DIR/scripts/init-phase.sh" "P" >/dev/null 2>&1
-assert_contains "$WS/.gitignore" ".planning/.archive/" "lg init ignores only .planning/.archive/"
-if ! grep -qE '^\.planning/?$' "$WS/.gitignore"; then
-  pass "lg init does not blanket-ignore .planning/"
-else
-  fail "lg init does not blanket-ignore .planning/"
-fi
-# Idempotent across repeated phases.
 CLAUDE_PROJECT_DIR="$WS" bash "$REPO_DIR/scripts/init-phase.sh" "Q" >/dev/null 2>&1
-CLAUDE_PROJECT_DIR="$WS" bash "$REPO_DIR/scripts/init-phase.sh" "R" >/dev/null 2>&1
-assert_eq "1" "$(grep -c '^\.planning/\.archive/$' "$WS/.gitignore")" \
-  "repeated inits add the entry exactly once"
-rm -rf "$WS"
-
-# --- sm: same rule, from its own self-contained copy --------------------------
-WS=$(gi_workspace)
+assert_eq "" "$(git -C "$WS" status --short -- .gitignore)" "lg init leaves a committed .gitignore unmodified"
 CLAUDE_PROJECT_DIR="$WS" bash "$REPO_DIR/scripts/init-planning.sh" "T" >/dev/null 2>&1
-assert_contains "$WS/.gitignore" ".planning/.archive/" "sm init ignores only .planning/.archive/"
+assert_eq "" "$(git -C "$WS" status --short -- .gitignore)" "sm init leaves a committed .gitignore unmodified"
+# ...and archiving writes the narrow entry, once, however many plans it retires.
+for p in p q; do
+  find "$WS/.planning/$p" -name '*.md' -exec sed -i 's/- \[ \]/- [x]/g' {} +
+  find "$WS/.planning/$p" -name 'task.md' -exec sed -i 's/^status: draft$/status: done/' {} +
+  CLAUDE_PROJECT_DIR="$WS" bash "$REPO_DIR/scripts/archive-plan.sh" "$p" >/dev/null 2>&1
+done
+assert_eq "1" "$(grep -c '^\.planning/\.archive/$' "$WS/.gitignore")" \
+  "repeated archives add the entry exactly once"
 if ! grep -qE '^\.planning/?$' "$WS/.gitignore"; then
-  pass "sm init does not blanket-ignore .planning/"
+  pass "archive does not blanket-ignore .planning/"
 else
-  fail "sm init does not blanket-ignore .planning/"
+  fail "archive does not blanket-ignore .planning/"
+fi
+if [[ -f "$WS/.planning/.archive/p/phase.md" && -f "$WS/.planning/.archive/q/phase.md" ]] \
+   && git -C "$WS" check-ignore -q .planning/.archive/q/phase.md; then
+  pass "both plans archived and ignored"
+else
+  fail "both plans archived and ignored"
 fi
 rm -rf "$WS"
 
@@ -881,6 +885,16 @@ case "$OUT" in
 esac
 assert_eq "node_modules/ .planning/" "$(tr '\n' ' ' < "$WS/.gitignore" | sed 's/ $//')" \
   "the user's .gitignore is never rewritten"
+rm -rf "$WS"
+WS=$(gi_workspace)
+printf 'node_modules/\n.planning/\n' > "$WS/.gitignore"
+OUT=$(CLAUDE_PROJECT_DIR="$WS" bash "$REPO_DIR/scripts/init-planning.sh" "T" 2>&1)
+case "$OUT" in
+  *"ignores all of .planning/"*) pass "sm: a blanket .planning/ entry is warned about" ;;
+  *) fail "sm: a blanket .planning/ entry is warned about" ;;
+esac
+assert_eq "node_modules/ .planning/" "$(tr '\n' ' ' < "$WS/.gitignore" | sed 's/ $//')" \
+  "sm: the user's .gitignore is never rewritten"
 rm -rf "$WS"
 
 # --- init must not create a .gitignore where none exists ----------------------
@@ -1208,6 +1222,69 @@ case "$(git -C "$WS" show :.planning/done-plan/notes.md 2>/dev/null)" in *"STAGE
   *) fail "staged changes: the staged content is still in the index" ;; esac
 assert_file "$WS/.planning/.archive/done-plan/notes.md" "staged changes: the plan is still archived on disk"
 assert_contains "$WS/.planning/.archive/done-plan/task_plan.md" "**Archived " "staged changes: the plan is still stamped"
+rm -rf "$WS"
+
+###############################################################################
+echo
+echo "plugin installs, closer notes, placeholders (issue #31)"
+###############################################################################
+
+# --- every command finds its scripts from a plugin install -------------------
+# A command's bash runs in Claude's shell, so $0 is the shell: the old
+# readlink -f "$0" path pointed under /usr. Claude Code substitutes
+# ${CLAUDE_PLUGIN_ROOT} in command text; an env var of the same name stands in.
+resolve_block() { # <command.md> -> the SCRIPT_DIR resolution lines
+  awk '/^SCRIPT_DIR=""$/ { on = 1 } on { print } on && /^done$/ { exit }' "$1"
+}
+DECOY=$(new_workspace)
+mkdir -p "$DECOY/scripts/lib"
+for s in plan-status archive-plan init-phase init-planning init-task init-atom detect-mode; do
+  echo 'echo DECOY' > "$DECOY/scripts/$s.sh"
+done
+NPMWS=$(new_workspace)
+mkdir -p "$NPMWS/node_modules/@theglitchking" "$NPMWS/scripts"
+ln -s "$REPO_DIR" "$NPMWS/node_modules/@theglitchking/persistent-planning"
+for f in archive-plan plan-status start-atom start-planning start-task; do
+  cmd="$REPO_DIR/commands/$f.md"
+  if grep -qF 'readlink -f "$0"' "$cmd" || grep -qF '.claude/skills/persistent-planning/scripts' "$cmd"; then
+    fail "$f: no \$0 or ~/.claude/skills script path"
+  else
+    pass "$f: no \$0 or ~/.claude/skills script path"
+  fi
+  BLOCK=$(resolve_block "$cmd")
+  case "$BLOCK" in *'for d in "${CLAUDE_PLUGIN_ROOT}/scripts" '*) pass "$f: CLAUDE_PLUGIN_ROOT is tried first" ;;
+    *) fail "$f: CLAUDE_PLUGIN_ROOT is tried first" ;; esac
+  got=$(cd "$DECOY" && CLAUDE_PLUGIN_ROOT="$REPO_DIR" bash -c "$BLOCK"$'\necho "$SCRIPT_DIR"')
+  assert_eq "$REPO_DIR/scripts" "$got" "$f: plugin install resolves to the plugin, not the repo's scripts/"
+  got=$(cd "$DECOY" && env -u CLAUDE_PLUGIN_ROOT bash -c "$BLOCK"$'\necho "$SCRIPT_DIR"')
+  assert_eq "" "$got" "$f: unsubstituted and nothing installed -> empty, never the decoy"
+  got=$(cd "$NPMWS" && CLAUDE_PLUGIN_ROOT=/nonexistent bash -c "$BLOCK"$'\necho "$SCRIPT_DIR"')
+  assert_eq "node_modules/@theglitchking/persistent-planning/scripts" "$got" "$f: falls through to the npm package"
+  # Every script the command runs exists where the block points.
+  for s in $(grep -oE '\$\{SCRIPT_DIR\}/[a-z-]+\.sh' "$cmd" | sort -u | sed 's/.*\///'); do
+    assert_file "$REPO_DIR/scripts/$s" "$f: runs an existing script ($s)"
+  done
+done
+rm -rf "$DECOY" "$NPMWS"
+
+# --- a new phase writes no placeholder-only notes for its closers -------------
+WS=$(new_workspace)
+mkdir -p "$WS/.planning/.meta"
+echo '{"schema_version":"1.0","mode":"lg"}' > "$WS/.planning/.meta/workspace.json"
+CLAUDE_PROJECT_DIR="$WS" bash "$REPO_DIR/scripts/init-phase.sh" "Small fix" >/dev/null 2>&1
+assert_eq "notes.md phase.md cleanup-remove-junk-and-unused-code/task.md documentation-pass-create-update-deprecate-docs/task.md validate-success-through-comprehensive-testing/task.md" \
+  "$(cd "$WS/.planning/small-fix" && find . -type f | sed 's|^\./||' | awk -F/ '{print NF, $0}' | sort -k1,1n -k2 | cut -d' ' -f2 | tr '\n' ' ' | sed 's/ $//')" \
+  "a new phase writes phase.md, its notes.md and three closer task.md only"
+assert_contains "$WS/.planning/small-fix/cleanup-remove-junk-and-unused-code/task.md" "record it in the phase notes.md" \
+  "the cleanup closer points at the phase notes"
+# Task notes stay: the template is the structure Claude fills in.
+CLAUDE_PROJECT_DIR="$WS" bash "$REPO_DIR/scripts/init-task.sh" "Do it" --parent small-fix >/dev/null 2>&1
+assert_file "$WS/.planning/small-fix/do-it/notes.md" "init-task still writes the task notes.md"
+
+# --- placeholders are removed whole once the list gets its first item ---------
+CLAUDE_PROJECT_DIR="$WS" bash "$REPO_DIR/scripts/init-atom.sh" "First" --parent do-it >/dev/null 2>&1
+LEFT=$(grep -rlE 'for complex ones\)_|\(no atoms yet|\(no tasks yet' "$WS/.planning/small-fix" --include='*.md' | sed "s|$WS/||")
+assert_eq "" "$LEFT" "no placeholder text left in phase.md, closers or a task after its first atom"
 rm -rf "$WS"
 
 ###############################################################################
