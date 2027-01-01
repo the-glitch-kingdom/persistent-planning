@@ -3,7 +3,7 @@ title: Cleanup — remove junk and unused code
 tier: plan
 domains:
   - planning
-status: active
+status: done
 last_updated: "2027-01-01"
 plan_kind: task
 parent: fix-issue-31-plugin-command-paths-closer-notes-and-gitignore
@@ -30,20 +30,20 @@ under `atoms/` that subagents read via the planning MCP.
 Inline checkbox vs. standalone atom file — see anti-pattern doc:
 .documentation/standards/atom-granularity.md.]
 
-- [ ] Scope it: diff against where this phase started — only what this phase created or changed is in scope
-- [ ] Remove scratch/test scripts, debug files, temp output and backups this phase created
-- [ ] Remove probe logging, one-off test functions and commented-out code
-- [ ] Remove code, helpers, imports and dependencies left unused by abandoned approaches
-- [ ] Remove this plan's own closer notes.md files (scaffolded by the pre-fix script; placeholder-only)
-- [ ] Delete the probe plugin and throwaway repos under the session scratchpad
-- [ ] Remove the now-unused lg `.gitignore` call path if nothing else uses it (archive-plan still does, so the helper stays)
-- [ ] Never refactor code this phase did not touch; when unsure, record it in notes.md instead of deleting
+- [x] Scope it: diff against where this phase started — only what this phase created or changed is in scope
+- [x] Remove scratch/test scripts, debug files, temp output and backups this phase created
+- [x] Remove probe logging, one-off test functions and commented-out code
+- [x] Remove code, helpers, imports and dependencies left unused by abandoned approaches
+- [x] Remove this plan's own closer notes.md files (scaffolded by the pre-fix script; placeholder-only)
+- [x] Delete the probe plugin and throwaway repos under the session scratchpad
+- [x] Remove the now-unused lg `.gitignore` call path if nothing else uses it (archive-plan still does, so the helper stays)
+- [x] Never refactor code this phase did not touch; when unsure, record it in notes.md instead of deleting
 
 ## Decisions Made
 [Task-level decisions. Format: `**Decision**: rationale`.]
 
 ## Status
-**Currently active** — gates on the three work tasks.
+**Currently done** — every atom complete.
 
 Status enum: `draft | active | paused | done | archived`
 
