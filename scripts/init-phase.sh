@@ -218,8 +218,8 @@ scaffold_closer \
   "$DOCS_TITLE" \
   "${DOCS_ATOMS[@]}"
 
-# Only completed plans are local history — see planning_ensure_archive_gitignored.
-planning_ensure_archive_gitignored "${ROOT}"
+# .gitignore is left alone: archive-plan.sh adds .planning/.archive/ on first archive (#31).
+planning_warn_planning_ignored "${ROOT}" || true
 planning_seed_rules "${ROOT}"
 
 echo ""

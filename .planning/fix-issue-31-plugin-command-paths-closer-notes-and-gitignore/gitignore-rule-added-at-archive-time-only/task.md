@@ -3,7 +3,7 @@ title: Gitignore rule added at archive time only
 tier: plan
 domains:
   - planning
-status: active
+status: done
 last_updated: "2027-01-01"
 plan_kind: task
 parent: fix-issue-31-plugin-command-paths-closer-notes-and-gitignore
@@ -30,17 +30,17 @@ under `atoms/` that subagents read via the planning MCP.
 Inline checkbox vs. standalone atom file — see anti-pattern doc:
 .documentation/standards/atom-granularity.md.]
 
-- [ ] Remove the `planning_ensure_archive_gitignored "${ROOT}"` call from `scripts/init-phase.sh`
-- [ ] Remove the append from `scripts/init-planning.sh` step 5 (sm self-contained copy); keep the warning when `.gitignore` ignores all of `.planning/`, since that is about sharing active plans and changes no file
-- [ ] Keep the same warning in lg init (call a warn-only path, not the appending helper)
-- [ ] Fix the now-wrong header comment in `init-planning.sh` ("Adds .planning/ to .gitignore (optional)")
-- [ ] Confirm `archive-plan.sh` still adds the rule on first archive (`planning_ensure_archive_gitignored "${ROOT}" 1`) before the move, so the archived plan is never left unignored
+- [x] Remove the `planning_ensure_archive_gitignored "${ROOT}"` call from `scripts/init-phase.sh`
+- [x] Remove the append from `scripts/init-planning.sh` step 5 (sm self-contained copy); keep the warning when `.gitignore` ignores all of `.planning/`, since that is about sharing active plans and changes no file
+- [x] Keep the same warning in lg init (call a warn-only path, not the appending helper)
+- [x] Fix the now-wrong header comment in `init-planning.sh` ("Adds .planning/ to .gitignore (optional)")
+- [x] Confirm `archive-plan.sh` still adds the rule on first archive (`planning_ensure_archive_gitignored "${ROOT}" 1`) before the move, so the archived plan is never left unignored
 
 ## Decisions Made
 [Task-level decisions. Format: `**Decision**: rationale`.]
 
 ## Status
-**Currently active** — atoms defined; work through them in order.
+**Currently done** — every atom complete.
 
 Status enum: `draft | active | paused | done | archived`
 

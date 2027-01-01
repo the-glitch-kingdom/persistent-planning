@@ -256,32 +256,29 @@ planning_insert_list_item() {
 # shipped docs describing a behavior the code did not have (issue #15).
 ###############################################################################
 
-# planning_ensure_archive_gitignored <repo-root> [create-if-missing]
+# planning_warn_planning_ignored <repo-root>
 #
-# Adds `.planning/.archive/` when absent. Never rewrites an existing blanket
-# `.planning/` entry — that is the user's file and their call — but says once how to
-# narrow it, because otherwise the plans they are about to create are invisible to
-# everyone else and nothing tells them.
+# Warns, and returns 0, when .gitignore blanket-ignores `.planning/`. Never rewrites
+# it — that is the user's file and their call — but says how to narrow it, because
+# otherwise the plans they create are invisible to everyone else and nothing tells
+# them. Changes no file, so the init scripts call it too (#31).
+planning_warn_planning_ignored() {
+  grep -qE '^\.planning/?$' "${1}/.gitignore" 2>/dev/null || return 1
+  planning_warn ".gitignore ignores all of .planning/ — plans will not be shared."
+  echo "           Active plans are what teammates and subagents read. To share them," >&2
+  echo "           replace the '.planning/' line with '.planning/.archive/'." >&2
+}
+
+# planning_ensure_archive_gitignored <repo-root>
 #
-# The init scripts pass no second argument: creating a .gitignore in a repo that has
-# none is not their business. archive-plan.sh passes 1 — it has just moved files into
-# .archive/ and that path has to be ignored for the move to mean anything.
+# Adds `.planning/.archive/` when absent, creating .gitignore if needed. Only
+# archive-plan.sh calls it: it has just moved files into .archive/ and that path has
+# to be ignored for the move to mean anything. Creating a plan never touches
+# .gitignore — an unrelated change in the middle of other work (#31).
 planning_ensure_archive_gitignored() {
-  local gitignore="${1}/.gitignore" create="${2:-}"
-  if [[ ! -f "$gitignore" ]]; then
-    [[ "$create" == "1" ]] || return 0
-    touch "$gitignore" 2>/dev/null || return 0
-  fi
-
-  if grep -qE '^\.planning/?$' "$gitignore" 2>/dev/null; then
-    planning_warn ".gitignore ignores all of .planning/ — plans will not be shared."
-    echo "           Active plans are what teammates and subagents read. To share them," >&2
-    echo "           replace the '.planning/' line with '.planning/.archive/'." >&2
-    return 0
-  fi
-
+  local gitignore="${1}/.gitignore"
+  planning_warn_planning_ignored "$1" && return 0
   grep -qE '^\.planning/\.archive/?$' "$gitignore" 2>/dev/null && return 0
-
   printf '\n# Completed plans retired by scripts/archive-plan.sh (local history)\n.planning/.archive/\n' >> "$gitignore"
   planning_ok "Added .planning/.archive/ to .gitignore (active plans stay shareable)"
 }

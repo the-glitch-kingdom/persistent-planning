@@ -14,7 +14,8 @@
 #   1. Creates .planning/[task-slug]/ directory (separate per task)
 #   2. Creates task_plan.md with templates
 #   3. Creates notes.md with templates
-#   4. Adds .planning/ to .gitignore (optional)
+#   4. Warns if .gitignore hides all of .planning/ (never edits it; archive-plan.sh
+#      adds .planning/.archive/ on first archive)
 #   5. Copies templates/rules/*.md into .claude/rules/ (only files not already there)
 #   6. Confirms creation and provides next steps
 #
@@ -239,25 +240,17 @@ else
     echo -e "${YELLOW}*${NC} notes.md already exists (not overwritten)"
 fi
 
-# Step 5: Update .gitignore
+# Step 5: Check .gitignore (read only)
 #
 # Only completed plans are local history. Active plans are what a teammate or a
-# subagent reads, so they stay shareable (issue #15). This script is deliberately
-# self-contained -- no lib/planning.sh -- so the rule is duplicated here rather than
-# sourced; scripts/lib/planning.sh has the lg-mode copy.
-if [ -f "${PROJECT_ROOT}/.gitignore" ]; then
-    if grep -qE "^\.planning/?$" "${PROJECT_ROOT}/.gitignore"; then
-        echo -e "${YELLOW}*${NC} .gitignore ignores all of .planning/ -- plans will not be shared."
-        echo -e "  Active plans are what teammates and subagents read. To share them,"
-        echo -e "  replace the '.planning/' line with '.planning/.archive/'."
-    elif grep -qE "^\.planning/\.archive/?$" "${PROJECT_ROOT}/.gitignore"; then
-        echo -e "${YELLOW}*${NC} .planning/.archive/ already in .gitignore"
-    else
-        printf '\n# Completed plans retired by scripts/archive-plan.sh (local history)\n.planning/.archive/\n' >> "${PROJECT_ROOT}/.gitignore"
-        echo -e "${GREEN}+${NC} Added .planning/.archive/ to .gitignore (active plans stay shareable)"
-    fi
-else
-    echo -e "${YELLOW}*${NC} No .gitignore found (not added)"
+# subagent reads, so they stay shareable (issue #15). Creating a plan never edits
+# .gitignore (#31): archive-plan.sh adds .planning/.archive/ on first archive. This
+# script is deliberately self-contained -- no lib/planning.sh -- so the warning is
+# duplicated here; scripts/lib/planning.sh has the lg-mode copy.
+if [ -f "${PROJECT_ROOT}/.gitignore" ] && grep -qE "^\.planning/?$" "${PROJECT_ROOT}/.gitignore"; then
+    echo -e "${YELLOW}*${NC} .gitignore ignores all of .planning/ -- plans will not be shared."
+    echo -e "  Active plans are what teammates and subagents read. To share them,"
+    echo -e "  replace the '.planning/' line with '.planning/.archive/'."
 fi
 
 # Step 5b: Seed .claude/rules/

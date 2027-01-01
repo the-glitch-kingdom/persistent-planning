@@ -51,10 +51,11 @@ ARCHIVE="${PLANNING}/.archive"
 TODAY=$(planning_today)
 
 # .planning/.archive/ must be gitignored: completed plans are local history, not
-# something every clone should carry. Shared with the init scripts so there is one
-# rule, not two — it also warns when a blanket .planning/ entry is hiding everything.
+# something every clone should carry. This is the only place the entry is written:
+# creating a plan leaves .gitignore alone (#31). Warns when a blanket .planning/
+# entry is hiding everything.
 ensure_gitignored() {
-  planning_ensure_archive_gitignored "${ROOT}" 1
+  planning_ensure_archive_gitignored "${ROOT}"
 }
 
 plan_root_artifact() {
