@@ -53,6 +53,7 @@ Notes are scoped to either a phase or a task (or both). Notes are NOT part of th
 └── <phase-slug>/
     ├── phase.md                    # the phase
     ├── notes.md                    # phase-scoped notes
+    ├── <closer-slug>/task.md       # x3 mandatory closers: task.md + atoms/, no notes.md
     └── <task-slug>/
         ├── task.md                 # the task
         ├── notes.md                # task-scoped notes

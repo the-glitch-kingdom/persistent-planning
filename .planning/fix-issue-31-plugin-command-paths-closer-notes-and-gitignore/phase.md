@@ -3,7 +3,7 @@ title: Fix issue 31 plugin command paths closer notes and gitignore
 tier: plan
 domains:
   - planning
-status: active
+status: done
 last_updated: "2027-01-01"
 plan_kind: phase
 parent: null
@@ -25,7 +25,7 @@ so subagent teams can pick them up concurrently.]
 - [x] **Gitignore rule added at archive time only** (`gitignore-rule-added-at-archive-time-only`)
 - [x] **Cleanup — remove junk and unused code** (`cleanup-remove-junk-and-unused-code`) (MANDATORY — third-to-last)
 - [x] **Validate success through comprehensive testing** (`validate-success-through-comprehensive-testing`) (MANDATORY — second-to-last)
-- [ ] **Documentation pass — a full hit-em-with-the-docs pass to create/update/deprecate as many docs as needed to capture all our changes: new procedures, tools, troubleshooting steps, gotchas, KB articles, etc. Never include secrets or passwords** (`documentation-pass-create-update-deprecate-docs`) (MANDATORY — last)
+- [x] **Documentation pass — a full hit-em-with-the-docs pass to create/update/deprecate as many docs as needed to capture all our changes: new procedures, tools, troubleshooting steps, gotchas, KB articles, etc. Never include secrets or passwords** (`documentation-pass-create-update-deprecate-docs`) (MANDATORY — last)
 
 > The three mandatory closing tasks above MUST remain the last three tasks of this phase.
 > Add new tasks above them; never after. A phase cannot be marked `done` until all three
@@ -62,7 +62,7 @@ so subagent teams can pick them up concurrently.]
 **Out of scope, noticed**: `durably-fix-stale-skill-dir-drift-issue-10` shows as `blocked` in `/plan-status`; not touched here.
 
 ## Status
-**Currently active** — three work tasks (independent, parallelizable) then the three mandatory closers.
+**Currently done** — all six tasks complete.
 
 Status enum: `draft | active | paused | done | archived`
 

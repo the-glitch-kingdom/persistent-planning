@@ -103,7 +103,9 @@ bash scripts/plan-status.sh --nudge      # one line, or nothing
 Archiving performs four steps:
 
 1. Verifies completion (skipped under `--force`).
-2. Ensures `.planning/.archive/` exists and is in `.gitignore`.
+2. Ensures `.planning/.archive/` exists and is in `.gitignore`, creating `.gitignore`
+   if needed. This is the only place the entry is written: creating a plan never
+   touches `.gitignore` ([#31](https://github.com/the-glitch-kingdom/persistent-planning/issues/31)), so the rule arrives with the first archive.
 3. Moves `.planning/<slug>/` → `.planning/.archive/<slug>/`. If the plan is tracked,
    it is also removed from git's index (`git rm -r --cached`; the files stay on
    disk), so the archive is local history and the next commit shows the plan as
@@ -187,5 +189,5 @@ whole `.planning/` tree, which contradicted this procedure, `CLAUDE.md`, and the
 rationale itself — and in lg mode, chosen because a team exists, it guaranteed no
 teammate ever received the plans.
 
-Repos carrying the old blanket line keep it: the init scripts warn once and never rewrite
-a user's `.gitignore`. Replace `.planning/` with `.planning/.archive/` to start sharing.
+Repos carrying the old blanket line keep it: the init scripts and `archive-plan.sh` warn
+and never rewrite a user's `.gitignore`. Replace `.planning/` with `.planning/.archive/` to start sharing.

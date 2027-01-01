@@ -67,9 +67,10 @@ Every phase is scaffolded with all three closing tasks as real directories, in t
 <phase>/documentation-pass-create-update-deprecate-docs/
 ```
 
-Each gets `task.md` (with `mandatory: true`, `parallelizable: false`), `notes.md`,
-`atoms/`, and seeded atoms — not empty placeholders. The original two were previously lines
-of prose in `phase.md`, which made the most important tasks in every plan the only
+Each gets `task.md` (with `mandatory: true`, `parallelizable: false`), `atoms/`, and
+seeded atoms. No `notes.md`: every step is in `task.md`, and a closer's notes go in the
+phase `notes.md`, so a per-closer one only ever held placeholders ([#31](https://github.com/the-glitch-kingdom/persistent-planning/issues/31)). The atoms are real steps, not empty placeholders. The
+original two were previously lines of prose in `phase.md`, which made the most important tasks in every plan the only
 ones with no artifact a subagent could read and nowhere to record decisions.
 
 See [Mandatory frontmatter](../reference/mandatory-frontmatter.md) for what
@@ -84,18 +85,22 @@ a fresh phase with two tasks reported `0/5 boxes` and a plan could reach 100% by
 ticking lines asserting that nothing existed. See
 [Plan never reads complete](../troubleshooting/plan-never-reads-complete.md).
 
+A placeholder is removed whole when the list gets its first item, but only if every
+continuation line is indented ([fact](../knowledge-base/facts/list-placeholder-continuation-must-be-indented.md)).
+
 ## What is version-controlled
 
 Active plans are **tracked**. They are the artifact a team coordinates around and that
 subagents read via the planning MCP — and lg mode is selected precisely because there is
 a team (≥2 git authors in 90 days). Ignoring them would defeat the mode's purpose.
 
-Only `.planning/.archive/` is ignored: a completed plan is local history. Both init
-scripts and `archive-plan.sh` write that one entry through
-`planning_ensure_archive_gitignored` (sm keeps its own self-contained copy).
+Only `.planning/.archive/` is ignored: a completed plan is local history. Only
+`archive-plan.sh` writes that entry, through `planning_ensure_archive_gitignored`, on the
+first archive. Creating a plan never edits `.gitignore` ([#31](https://github.com/the-glitch-kingdom/persistent-planning/issues/31)): it was an unrelated
+change in the middle of other work, before the plan had been agreed.
 
-A repo that already carries a blanket `.planning/` line from v1 keeps it — the tool warns
-once and never rewrites a user's `.gitignore`. To start sharing plans, replace that line
+A repo that already carries a blanket `.planning/` line from v1 keeps it — the init
+scripts and archive warn (`planning_warn_planning_ignored`) and never rewrite a user's `.gitignore`. To start sharing plans, replace that line
 with `.planning/.archive/`.
 
 ## sm mode is different, on purpose

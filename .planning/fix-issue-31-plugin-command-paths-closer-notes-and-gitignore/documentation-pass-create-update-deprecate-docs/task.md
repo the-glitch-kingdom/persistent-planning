@@ -3,7 +3,7 @@ title: Documentation pass — full hit-em-with-the-docs pass
 tier: plan
 domains:
   - planning
-status: active
+status: done
 last_updated: "2027-01-01"
 plan_kind: task
 parent: fix-issue-31-plugin-command-paths-closer-notes-and-gitignore
@@ -30,33 +30,33 @@ under `atoms/` that subagents read via the planning MCP.
 Inline checkbox vs. standalone atom file — see anti-pattern doc:
 .documentation/standards/atom-granularity.md.]
 
-- [ ] As this phase's tasks are written, add an atom here for each doc they create, change or make stale, naming the file — check the existing docs for ones this work makes wrong
-- [ ] `CLAUDE.md`: command script resolution order; closers have no notes.md; init scripts no longer touch .gitignore (archive-plan alone shares `planning_ensure_archive_gitignored`)
-- [ ] `.documentation/procedures/plan-completion-and-archive.md`: .gitignore entry is written on first archive, not at plan creation
-- [ ] `.documentation/architecture/lg-plan-artifact-lifecycle.md` and `.documentation/architecture/lg-mode.md`: file list of a new phase
-- [ ] `.documentation/standards/mandatory-closing-phases.md`: closers carry task.md only; notes go in the phase notes.md
-- [ ] `.documentation/troubleshooting/stale-skill-dir-drift.md`: drop the `~/.claude/skills/persistent-planning/scripts` path
-- [ ] `.documentation/testing/test-suite.md`, `.documentation/quickstart/examples.md`, `.documentation/reference/workspace-json.md`: check for closer notes / gitignore claims
-- [ ] New troubleshooting entry: "/plan-status (or any command) says script not found in a plugin install" — cause (`$0` is the shell) and fix (upgrade; `${CLAUDE_PLUGIN_ROOT}`)
-- [ ] KB fact (gotcha): `$0` inside a slash command's bash is the shell, not the command file; use `${CLAUDE_PLUGIN_ROOT}`, which Claude Code substitutes as text in plugin command files — with the probe as verify_command
-- [ ] KB fact (gotcha): `planning_insert_list_item` drops only indented continuation lines of a placeholder
-- [ ] `CHANGELOG.md`: Unreleased entry for #31 (what changed, what was declined and why)
-- [ ] Full hit-em-with-the-docs pass: create/update/deprecate as many docs as needed to capture all our changes
-- [ ] Create docs with `npx hewtd integrate <file> -a`; retire superseded ones with `npx hewtd archive <file>` — never by deleting
-- [ ] Capture every new procedure and tool: what it is, where it lives, how to run it
-- [ ] Add a troubleshooting entry for the symptom someone will actually search for
-- [ ] Record each gotcha (a non-obvious failure with an observed fix) as a knowledge-base fact tagged `gotcha`, with an `## Instead` section
-- [ ] Write KB articles for anything operational under `.documentation/knowledge-base/`
-- [ ] Update every existing doc this phase made wrong — a stale doc is worse than a missing one
-- [ ] Never include secrets, passwords, tokens or keys in any doc
-- [ ] Run `npx hewtd maintain --quick` and `npx hewtd audit`; resolve every error
-- [ ] Never hand-edit INDEX.md or REGISTRY.md — they are generated
+- [x] As this phase's tasks are written, add an atom here for each doc they create, change or make stale, naming the file — check the existing docs for ones this work makes wrong
+- [x] `CLAUDE.md`: command script resolution order; closers have no notes.md; init scripts no longer touch .gitignore (archive-plan alone shares `planning_ensure_archive_gitignored`)
+- [x] `.documentation/procedures/plan-completion-and-archive.md`: .gitignore entry is written on first archive, not at plan creation
+- [x] `.documentation/architecture/lg-plan-artifact-lifecycle.md` and `.documentation/architecture/lg-mode.md`: file list of a new phase
+- [x] `.documentation/standards/mandatory-closing-phases.md`: closers carry task.md only; notes go in the phase notes.md
+- [x] `.documentation/troubleshooting/stale-skill-dir-drift.md`: drop the `~/.claude/skills/persistent-planning/scripts` path
+- [x] `.documentation/testing/test-suite.md`, `.documentation/quickstart/examples.md`, `.documentation/reference/workspace-json.md`: check for closer notes / gitignore claims
+- [x] New troubleshooting entry: "/plan-status (or any command) says script not found in a plugin install" — cause (`$0` is the shell) and fix (upgrade; `${CLAUDE_PLUGIN_ROOT}`)
+- [x] KB fact (gotcha): `$0` inside a slash command's bash is the shell, not the command file; use `${CLAUDE_PLUGIN_ROOT}`, which Claude Code substitutes as text in plugin command files — with the probe as verify_command
+- [x] KB fact (gotcha): `planning_insert_list_item` drops only indented continuation lines of a placeholder
+- [x] `CHANGELOG.md`: Unreleased entry for #31 (what changed, what was declined and why)
+- [x] Full hit-em-with-the-docs pass: create/update/deprecate as many docs as needed to capture all our changes
+- [x] Create docs with `npx hewtd integrate <file> -a`; retire superseded ones with `npx hewtd archive <file>` — never by deleting
+- [x] Capture every new procedure and tool: what it is, where it lives, how to run it
+- [x] Add a troubleshooting entry for the symptom someone will actually search for
+- [x] Record each gotcha (a non-obvious failure with an observed fix) as a knowledge-base fact tagged `gotcha`, with an `## Instead` section
+- [x] Write KB articles for anything operational under `.documentation/knowledge-base/`
+- [x] Update every existing doc this phase made wrong — a stale doc is worse than a missing one
+- [x] Never include secrets, passwords, tokens or keys in any doc
+- [x] Run `npx hewtd maintain --quick` and `npx hewtd audit`; resolve every error
+- [x] Never hand-edit INDEX.md or REGISTRY.md — they are generated
 
 ## Decisions Made
 [Task-level decisions. Format: `**Decision**: rationale`.]
 
 ## Status
-**Currently active** — gates on the three work tasks.
+**Currently done** — every atom complete.
 
 Status enum: `draft | active | paused | done | archived`
 
