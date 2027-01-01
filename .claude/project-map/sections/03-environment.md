@@ -8,3 +8,4 @@
 | `CLAUDE_PLUGIN_ROOT` | bin/persistent-planning.js |
 | `CLAUDE_PROJECT_DIR` | hooks/session-start.js |
 | `INIT_CWD` | scripts/link-skills.js |
+| `NPM_TOKEN` | .env |

@@ -11,3 +11,6 @@ dist/
 
 # Version marker written into linked skill dirs at install time
 skills/*/.version
+
+# Local secrets (NPM_TOKEN etc.); never commit
+.env
