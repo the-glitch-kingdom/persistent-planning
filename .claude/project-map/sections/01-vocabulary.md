@@ -24,8 +24,6 @@
 | plan-status | command | commands/plan-status.md | Show completion status for every plan under .planning/ — which are in progress, blocked, or complete and ready to archiv |
 | policy | command | commands/policy.md | Get or set the persistent-planning update policy (auto \| nudge \| off) |
 | relink | command | commands/relink.md | Re-run the skill linker — refresh symlinks from node_modules into .claude/skills/ |
-| semantic first | skill | .claude/skills/semantic-first/SKILL.md | Route documentation lookups, internal procedure questions, repo architectural/vocabulary/convention questions, and resea |
-| semantic-first | skill | .claude/skills/semantic-first/SKILL.md | Route documentation lookups, internal procedure questions, repo architectural/vocabulary/convention questions, and resea |
 | start atom | command | commands/start-atom.md | Add an atom (subagent hand-off unit) under an existing task in lg-mode persistent-planning. Creates .planning/<phase>/<t |
 | start planning | command | commands/start-planning.md | Initialize persistent planning structure. In sm mode (solo/small) creates .planning/[task-slug]/ with task_plan.md + not |
 | start task | command | commands/start-task.md | Add a task under an existing phase in lg-mode persistent-planning. Creates .planning/<phase>/<task-slug>/{task.md, notes |

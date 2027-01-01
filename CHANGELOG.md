@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [3.6.3] - 2027-01-01
 
 ### Fixed — plugin installs, blank notes, `.gitignore` edits (#31)
 

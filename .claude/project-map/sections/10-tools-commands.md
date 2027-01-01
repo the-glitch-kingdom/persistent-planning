@@ -6,7 +6,6 @@
 | `postinstall` | `npm run postinstall` | package.json |
 | `test` | `npm run test` | package.json |
 | `install.sh` | `bash install.sh` | shell |
-| `/semantic-first` | `/semantic-first` | skills |
 | `/theglitchking-persistent-planning-developer-skill` | `/theglitchking-persistent-planning-developer-skill` | skills |
 | `/documentation-lifecycle` | `/documentation-lifecycle` | skills |
 | `/archive-plan` | `/archive-plan` | commands |
