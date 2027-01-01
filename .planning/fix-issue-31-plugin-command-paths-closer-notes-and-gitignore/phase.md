@@ -21,7 +21,7 @@ Tasks with no inter-dependencies can be marked `parallelizable: true` in their f
 so subagent teams can pick them up concurrently.]
 
 - [x] **Command script paths resolve in plugin installs** (`command-script-paths-resolve-in-plugin-installs`)
-- [ ] **Closing tasks get no notes file** (`closing-tasks-get-no-notes-file`)
+- [x] **Closing tasks get no notes file** (`closing-tasks-get-no-notes-file`)
 - [ ] **Gitignore rule added at archive time only** (`gitignore-rule-added-at-archive-time-only`)
 - [ ] **Cleanup — remove junk and unused code** (`cleanup-remove-junk-and-unused-code`) (MANDATORY — third-to-last)
 - [ ] **Validate success through comprehensive testing** (`validate-success-through-comprehensive-testing`) (MANDATORY — second-to-last)
